@@ -1,10 +1,12 @@
 from Graph import *
 
+step = 0
 ## This file shows the greedy algroithm used to determine the best path for the graph
 
 ##This strategy is a greedy one, we check for every neighbor of the current node and pick the one with the smallest energy + wieght
+## While iterating through the unvisted nodes, it iterates through every edge, so the time complexity is O(n^2) assumably
 def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,graph : Graph, start_idx : int):
-
+    step = 0
     ## Mostly Set up
     unvisited_nodes : list[PickupNode] = graph.nodes.copy()
 
@@ -25,12 +27,13 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
             idx = graph.nodes.index(node)
             energy = graph.adj_matrix[current_node_idx][idx]
             weight = graph.nodes[idx].weight
-
+            step += 1
             ## If the weight + energy combo is the smallest, this will be the next visited node
             if weight + energy < smallest_combo:
                 smallest_combo = weight + energy
                 smallest_energy = energy
                 node_to_add = node
+                
 
         ## If we can afford to, travel to the next visited node
         if energy_budget - smallest_energy >= 0 and weight_budget - (smallest_combo - smallest_energy) >= 0:
@@ -42,6 +45,9 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
         ##If we cannot afford to go to the node, our journy is done
         else: 
             break
-
+    print(step) 
     return visited_nodes
 
+
+def steps():
+    print(step) 

@@ -34,7 +34,7 @@ from PyQt6.QtCore import (
 )
 
 from Graph import Graph, PickupNode, Edge
-from Greedy import smallestEnergyAndLowestWeight
+from Greedy import smallestEnergyAndLowestWeight, steps
 
 ## Yes the graph visualizer is AI code, no I don't think it'll matter for grading
 class NodeItem(QGraphicsEllipseItem):
@@ -470,7 +470,6 @@ class MainWindow(QMainWindow):
             self.graph,
             0  # start_idx
         )
-
         if not path:
             self.status_label.setText("No valid path found.")
             return
@@ -491,6 +490,6 @@ if __name__ == "__main__":
 
     window = MainWindow(graph, smallestEnergyAndLowestWeight)
     window.show()
-
+    
     
     sys.exit(app.exec())
