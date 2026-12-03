@@ -10,7 +10,7 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
 
     energy_budget = energy_budget / 2 ## If our energy remaining is less than half of the energy budget, there is no garuantee we can make it to the start
     current_node_idx : int = start_idx
-
+    weight_budget -= graph.nodes[start_idx].weight
     visited_nodes = [graph.nodes[start_idx]] ## This will be in order on when they're visited
     unvisited_nodes.remove(graph.nodes[start_idx])
 
@@ -37,8 +37,8 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
             current_node_idx = graph.nodes.index(node_to_add)
             visited_nodes.append(node_to_add)
             unvisited_nodes.remove(node_to_add)
-            energy_budget - smallest_energy
-            weight_budget - (smallest_combo - smallest_energy)
+            energy_budget -= smallest_energy
+            weight_budget -= (smallest_combo - smallest_energy)
         ##If we cannot afford to go to the node, our journy is done
         else: 
             break

@@ -12,9 +12,12 @@ class Edge:
         self.energy_cost = energy_cost
 
 class Graph:
-    def __init__(self, nodes : list[PickupNode] = [], edges : list[Edge] = []):
-        self.nodes = nodes
-        self.edges = edges
+
+    ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    def __init__(self, nodes : list[PickupNode] = None, edges : list[Edge] = None):
+        self.nodes = nodes if nodes is not None else []
+        self.edges = edges if edges is not None else []
         self.adj_matrix = self.build_adj_matrix()
 
     ## Build the adjacency matrix for the graph, since the problem is the most dense a graph can be
@@ -48,12 +51,12 @@ class Graph:
         self.nodes = []
         self.edges = []
         for i in range(num_of_nodes):
-            new_node : PickupNode = PickupNode(random.randint(1, 10), str(i))
+            new_node : PickupNode = PickupNode(random.randint(1, 6), self.ALPHABET[i])
             self.add_node(new_node)
             for node in self.nodes:
                 if node == new_node:
                     continue
-                edge = Edge(node, new_node, random.randint(1, 10))
+                edge = Edge(node, new_node, random.randint(1, 6))
                 self.add_edge(edge)
 
         self.adj_matrix = self.build_adj_matrix()
