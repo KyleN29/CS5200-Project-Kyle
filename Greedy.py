@@ -27,12 +27,20 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
             idx = graph.nodes.index(node)
             energy = graph.adj_matrix[current_node_idx][idx]
             weight = graph.nodes[idx].weight
-            step += 1
+            
+
+            ##if we can't go to the node, skip
+            if energy_budget - energy < 0 or weight_budget - weight < 0:
+                continue
+                
             ## If the weight + energy combo is the smallest, this will be the next visited node
             if weight + energy < smallest_combo:
                 smallest_combo = weight + energy
                 smallest_energy = energy
                 node_to_add = node
+
+            ## we have two conditionals
+            step += 2
                 
 
         ## If we can afford to, travel to the next visited node
@@ -45,9 +53,18 @@ def smallestEnergyAndLowestWeight(energy_budget : int, weight_budget : int ,grap
         ##If we cannot afford to go to the node, our journy is done
         else: 
             break
-    print(step) 
+
+        ## we have one conditionals
+        step += 1
+    
+    print(step)
+    graph.total_value = total_value(visited_nodes)
+    
     return visited_nodes
 
 
-def steps():
-    print(step) 
+def total_value(nodes : list[PickupNode]) -> int:
+    total_val = 0
+    for node in nodes:
+        total_val += node.value
+    return total_val

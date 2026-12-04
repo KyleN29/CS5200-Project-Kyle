@@ -1,9 +1,10 @@
 import random
 
 class PickupNode:
-    def __init__(self, weight : int, name : str):
+    def __init__(self, weight : int, name : str, value : int):
         self.weight = weight
         self.name = name
+        self.value = value
 
 class Edge:
     def __init__(self, firstPickup : PickupNode, secondPickup : PickupNode, energy_cost : int):
@@ -19,6 +20,9 @@ class Graph:
         self.nodes = nodes if nodes is not None else []
         self.edges = edges if edges is not None else []
         self.adj_matrix = self.build_adj_matrix()
+
+        self.total_value = 0
+        self.path : list[PickupNode] = None
 
     ## Build the adjacency matrix for the graph, since the problem is the most dense a graph can be
     def build_adj_matrix(self) -> list:
@@ -51,7 +55,7 @@ class Graph:
         self.nodes = []
         self.edges = []
         for i in range(num_of_nodes):
-            new_node : PickupNode = PickupNode(random.randint(1, 6), self.ALPHABET[i])
+            new_node : PickupNode = PickupNode(random.randint(1, 6), self.ALPHABET[i], random.randint(1, 6))
             self.add_node(new_node)
             for node in self.nodes:
                 if node == new_node:
@@ -61,5 +65,5 @@ class Graph:
 
         self.adj_matrix = self.build_adj_matrix()
         
-
+    
 

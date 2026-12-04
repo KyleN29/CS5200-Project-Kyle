@@ -34,7 +34,7 @@ from PyQt6.QtCore import (
 )
 
 from Graph import Graph, PickupNode, Edge
-from Greedy import smallestEnergyAndLowestWeight, steps
+from Greedy import smallestEnergyAndLowestWeight
 
 ## Yes the graph visualizer is AI code, no I don't think it'll matter for grading
 class NodeItem(QGraphicsEllipseItem):
@@ -67,7 +67,7 @@ class NodeItem(QGraphicsEllipseItem):
 
         # Display node name and weight.
         self.label = QGraphicsTextItem(
-            f"{pickup_node.name}\n({pickup_node.weight})",
+            f"{pickup_node.name}\n(W:{pickup_node.weight})\n(V:{pickup_node.value})",
             self
         )
 
