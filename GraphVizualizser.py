@@ -34,7 +34,7 @@ from PyQt6.QtCore import (
 )
 
 from Graph import Graph, PickupNode, Edge
-from Algorithns import smallestEnergyAndLowestWeight, bruteForce, show_steps
+from Algorithns import smallestEnergyAndLowestWeight, bruteForce, show_steps, maximize_reward
 
 ## Yes the graph visualizer is AI code, no I don't think it'll matter for grading
 class NodeItem(QGraphicsEllipseItem):
@@ -425,7 +425,7 @@ class MainWindow(QMainWindow):
 
         path_group.setLayout(path_layout)
 
-        self.find_mst_path_button = QPushButton("Find Path, smallest energy and lowest weight MST Algorithm")
+        self.find_mst_path_button = QPushButton("Find Path, most Value lowest Energy Prim MST Algorithm")
         self.find_mst_path_button.clicked.connect(
             lambda: self.find_paths("mst")
         )
@@ -435,8 +435,14 @@ class MainWindow(QMainWindow):
             lambda: self.find_paths("brute")
         )
 
+        self.find_DP_path_button = QPushButton("Find Path, using Dynamic Programming")
+        self.find_DP_path_button.clicked.connect(
+            lambda: self.find_paths("DP")
+        )
+
         path_layout.addWidget(self.find_mst_path_button)
         path_layout.addWidget(self.find_brute_path_button)
+        path_layout.addWidget(self.find_DP_path_button)
 
         control_layout.addWidget(path_group)
 
@@ -474,6 +480,16 @@ class MainWindow(QMainWindow):
                 path = smallestEnergyAndLowestWeight(energy, weight, self.graph,0)  # start_idx)
             case "brute":
                 path = bruteForce(energy, weight, self.graph ,0, None, self.graph.nodes)
+            case "DP":
+                weights = []
+                for node in self.graph.nodes:
+                    weights.append(node.weight)
+                values = []
+                for node in self.graph.nodes:
+                    values.append(node.value)
+                idx_path = maximize_reward(graph, weights, values, 0, weight, energy)
+                for idx in idx_path:
+                    path.append(graph.nodes[idx])
 
         if not path:
             self.status_label.setText("No valid path found.")

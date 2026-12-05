@@ -55,7 +55,7 @@ class Graph:
         self.nodes = []
         self.edges = []
         for i in range(num_of_nodes):
-            new_node : PickupNode = PickupNode(random.randint(1, 6), self.ALPHABET[i], random.randint(1, 6))
+            new_node : PickupNode = PickupNode(random.randint(1, 6), str(i), random.randint(1, 6))
             self.add_node(new_node)
             for node in self.nodes:
                 if node == new_node:
