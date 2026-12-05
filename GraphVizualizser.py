@@ -34,7 +34,7 @@ from PyQt6.QtCore import (
 )
 
 from Graph import Graph, PickupNode, Edge
-from Greedy import smallestEnergyAndLowestWeight
+from Algorithns import smallestEnergyAndLowestWeight, bruteForce, show_steps
 
 ## Yes the graph visualizer is AI code, no I don't think it'll matter for grading
 class NodeItem(QGraphicsEllipseItem):
@@ -337,10 +337,10 @@ class GraphVisualizer(QGraphicsView):
 
 class MainWindow(QMainWindow):
 
-    def __init__(self, graph, path_function):
+    def __init__(self, graph : Graph, path_function):
         super().__init__()
 
-        self.graph = graph
+        self.graph : Graph = graph
         self.path_function = path_function
 
         self.setWindowTitle("Pickup Graph Visualizer")
@@ -425,12 +425,18 @@ class MainWindow(QMainWindow):
 
         path_group.setLayout(path_layout)
 
-        self.find_path_button = QPushButton("Find Path, smallest energy and lowest weight MST Algorithm")
-        self.find_path_button.clicked.connect(
-            self.find_paths
+        self.find_mst_path_button = QPushButton("Find Path, smallest energy and lowest weight MST Algorithm")
+        self.find_mst_path_button.clicked.connect(
+            lambda: self.find_paths("mst")
         )
 
-        path_layout.addWidget(self.find_path_button)
+        self.find_brute_path_button = QPushButton("Find Path, using Brute Force")
+        self.find_brute_path_button.clicked.connect(
+            lambda: self.find_paths("brute")
+        )
+
+        path_layout.addWidget(self.find_mst_path_button)
+        path_layout.addWidget(self.find_brute_path_button)
 
         control_layout.addWidget(path_group)
 
@@ -458,22 +464,22 @@ class MainWindow(QMainWindow):
             f"Generated graph with {number_of_nodes} nodes."
         )
 
-    def find_paths(self):
+    def find_paths(self, algoritm : int):
 
         energy = self.energy_budget.value()
         weight = self.weight_budget.value()
+        path = []
+        match algoritm:
+            case "mst":
+                path = smallestEnergyAndLowestWeight(energy, weight, self.graph,0)  # start_idx)
+            case "brute":
+                path = bruteForce(energy, weight, self.graph ,0, None, self.graph.nodes)
 
-        # Call your pathfinding function
-        path = self.path_function(
-            energy,
-            weight,
-            self.graph,
-            0  # start_idx
-        )
         if not path:
             self.status_label.setText("No valid path found.")
             return
 
+        print(show_steps())
         # Animate the returned path
         self.visualizer.animate_path(path)
 

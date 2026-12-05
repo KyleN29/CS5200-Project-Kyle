@@ -65,5 +65,9 @@ class Graph:
 
         self.adj_matrix = self.build_adj_matrix()
         
-    
+    def get_edge_cost(self, node1: PickupNode, node2: PickupNode) -> int:
+        i = self.nodes.index(node1)
+        j = self.nodes.index(node2)
+
+        return self.adj_matrix[i][j]
 
